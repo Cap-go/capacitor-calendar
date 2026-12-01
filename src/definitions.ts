@@ -11,10 +11,8 @@ import type { CreateReminderOptions } from './schemas/interfaces/create-reminder
 import type { DeleteCalendarOptions } from './schemas/interfaces/delete-calendar-options';
 import type { DeleteEventOptions } from './schemas/interfaces/delete-event-options';
 import type { DeleteEventWithPromptOptions } from './schemas/interfaces/delete-event-with-prompt-options';
-import type { DeleteEventsByIdOptions } from './schemas/interfaces/delete-events-by-id-options';
 import type { DeleteReminderOptions } from './schemas/interfaces/delete-reminder-options';
 import type { DeleteReminderWithPromptOptions } from './schemas/interfaces/delete-reminder-with-prompt-options';
-import type { DeleteRemindersByIdOptions } from './schemas/interfaces/delete-reminders-by-id-options';
 import type { GetReminderByIdOptions } from './schemas/interfaces/get-reminder-by-id-options';
 import type { GetRemindersFromListsOptions } from './schemas/interfaces/get-reminders-from-lists-options';
 import type { ListEventsInRangeOptions } from './schemas/interfaces/list-events-in-range-options';
@@ -27,9 +25,7 @@ import type { Reminder } from './schemas/interfaces/reminder';
 import type { RemindersList } from './schemas/interfaces/reminders-list';
 import type { SelectCalendarsWithPromptOptions } from './schemas/interfaces/select-calendars-with-prompt-options';
 import type { EventEditAction } from './schemas/types/event-edit-action';
-import type { CheckAllPermissionsResult, RequestAllPermissionsResult } from './sub-definitions/calendar-access';
-import type { DeleteEventsByIdResult } from './sub-definitions/event-operations';
-import type { DeleteRemindersByIdResult } from './sub-definitions/reminders-operations';
+import type { CheckAllPermissionsResult } from './sub-definitions/calendar-access';
 
 export interface CapacitorCalendarPlugin {
   /**
@@ -50,25 +46,6 @@ export interface CapacitorCalendarPlugin {
    * @since 0.1.0
    */
   checkAllPermissions(): Promise<{ result: CheckAllPermissionsResult }>;
-
-  /**
-   * Requests permission for a given scope.
-   *
-   * @deprecated Use {@link requestWriteOnlyCalendarAccess}, {@link requestReadOnlyCalendarAccess},
-   * {@link requestFullCalendarAccess} or {@link requestFullRemindersAccess} instead.
-   * @platform Android, iOS
-   * @since 0.1.0
-   */
-  requestPermission(options: { scope: CalendarPermissionScope }): Promise<{ result: PermissionState }>;
-
-  /**
-   * Requests permission for all calendar and reminder permissions.
-   *
-   * @deprecated Use {@link requestFullCalendarAccess} or {@link requestFullRemindersAccess} instead.
-   * @platform Android, iOS
-   * @since 0.1.0
-   */
-  requestAllPermissions(): Promise<{ result: RequestAllPermissionsResult }>;
 
   /**
    * Requests write access to the calendar.
@@ -135,15 +112,6 @@ export interface CapacitorCalendarPlugin {
    * @since 6.6.0
    */
   modifyEvent(options: ModifyEventOptions): Promise<void>;
-
-  /**
-   * Deletes multiple events.
-   *
-   * @deprecated Use `deleteEvent(...)`.
-   * @platform Android, iOS
-   * @since 0.11.0
-   */
-  deleteEventsById(options: DeleteEventsByIdOptions): Promise<{ result: DeleteEventsByIdResult }>;
 
   /**
    * Deletes an event.
@@ -242,15 +210,6 @@ export interface CapacitorCalendarPlugin {
   modifyCalendar(options: ModifyCalendarOptions): Promise<void>;
 
   /**
-   * Retrieves a list of reminder sources.
-   *
-   * @deprecated Duplicates {@link fetchAllCalendarSources}.
-   * @platform iOS
-   * @since 6.6.0
-   */
-  fetchAllRemindersSources(): Promise<{ result: CalendarSource[] }>;
-
-  /**
    * Opens the reminders app.
    *
    * @platform iOS
@@ -281,15 +240,6 @@ export interface CapacitorCalendarPlugin {
    * @since 0.5.0
    */
   createReminder(options: CreateReminderOptions): Promise<{ id: string }>;
-
-  /**
-   * Deletes multiple reminders.
-   *
-   * @deprecated Use `deleteReminder(...)`.
-   * @platform iOS
-   * @since 5.3.0
-   */
-  deleteRemindersById(options: DeleteRemindersByIdOptions): Promise<{ result: DeleteRemindersByIdResult }>;
 
   /**
    * Deletes a reminder.

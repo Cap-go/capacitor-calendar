@@ -26,29 +26,6 @@ public class CapacitorCalendarPlugin: CAPPlugin, CAPBridgedPlugin {
         }
     }
 
-    @objc public func requestPermission(_ call: CAPPluginCall) {
-        Task {
-            do {
-                let input = try RequestPermissionInput(call: call)
-                let result = try await implementation.requestionPermission(input: input)
-                resolveCall(call, result)
-            } catch let error {
-                rejectCall(call, error)
-            }
-        }
-    }
-
-    @objc public func requestAllPermissions(_ call: CAPPluginCall) {
-        Task {
-            do {
-                let result = try await implementation.requestAllPermissions()
-                resolveCall(call, result)
-            } catch let error {
-                rejectCall(call, error)
-            }
-        }
-    }
-
     @objc public func requestWriteOnlyCalendarAccess(_ call: CAPPluginCall) {
         Task {
             do {
@@ -167,10 +144,6 @@ public class CapacitorCalendarPlugin: CAPPlugin, CAPBridgedPlugin {
         }
     }
 
-    @objc public func fetchAllRemindersSources(_ call: CAPPluginCall) {
-        fetchAllCalendarSources(call)
-    }
-
     @objc public func openReminders(_ call: CAPPluginCall) {
         Task {
             do {
@@ -251,16 +224,6 @@ public class CapacitorCalendarPlugin: CAPPlugin, CAPBridgedPlugin {
         }
     }
 
-    @objc public func deleteRemindersById(_ call: CAPPluginCall) {
-        do {
-            let input = try DeleteRemindersByIdInput(call: call)
-            let result = try implementation.deleteRemindersById(input)
-            resolveCall(call, result)
-        } catch let error {
-            rejectCall(call, error)
-        }
-    }
-
     @objc public func deleteReminder(_ call: CAPPluginCall) {
         do {
             let input = try DeleteReminderInput(call: call)
@@ -300,16 +263,6 @@ public class CapacitorCalendarPlugin: CAPPlugin, CAPBridgedPlugin {
             } catch let error {
                 rejectCall(call, error)
             }
-        }
-    }
-
-    @objc public func deleteEventsById(_ call: CAPPluginCall) {
-        do {
-            let input = try DeleteEventsByIdInput(call: call)
-            let result = try implementation.deleteEventsById(input)
-            resolveCall(call, result)
-        } catch let error {
-            rejectCall(call, error)
         }
     }
 

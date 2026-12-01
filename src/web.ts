@@ -13,10 +13,8 @@ import type { CreateReminderOptions } from './schemas/interfaces/create-reminder
 import type { DeleteCalendarOptions } from './schemas/interfaces/delete-calendar-options';
 import type { DeleteEventOptions } from './schemas/interfaces/delete-event-options';
 import type { DeleteEventWithPromptOptions } from './schemas/interfaces/delete-event-with-prompt-options';
-import type { DeleteEventsByIdOptions } from './schemas/interfaces/delete-events-by-id-options';
 import type { DeleteReminderOptions } from './schemas/interfaces/delete-reminder-options';
 import type { DeleteReminderWithPromptOptions } from './schemas/interfaces/delete-reminder-with-prompt-options';
-import type { DeleteRemindersByIdOptions } from './schemas/interfaces/delete-reminders-by-id-options';
 import type { GetReminderByIdOptions } from './schemas/interfaces/get-reminder-by-id-options';
 import type { GetRemindersFromListsOptions } from './schemas/interfaces/get-reminders-from-lists-options';
 import type { ListEventsInRangeOptions } from './schemas/interfaces/list-events-in-range-options';
@@ -29,9 +27,7 @@ import type { Reminder } from './schemas/interfaces/reminder';
 import type { RemindersList } from './schemas/interfaces/reminders-list';
 import type { SelectCalendarsWithPromptOptions } from './schemas/interfaces/select-calendars-with-prompt-options';
 import type { EventEditAction } from './schemas/types/event-edit-action';
-import type { CheckAllPermissionsResult, RequestAllPermissionsResult } from './sub-definitions/calendar-access';
-import type { DeleteEventsByIdResult } from './sub-definitions/event-operations';
-import type { DeleteRemindersByIdResult } from './sub-definitions/reminders-operations';
+import type { CheckAllPermissionsResult } from './sub-definitions/calendar-access';
 
 export class CapacitorCalendarWeb extends WebPlugin implements CapacitorCalendarPlugin {
   public checkPermission(_options: { scope: CalendarPermissionScope }): Promise<{ result: PermissionState }> {
@@ -40,16 +36,6 @@ export class CapacitorCalendarWeb extends WebPlugin implements CapacitorCalendar
 
   public checkAllPermissions(): Promise<{ result: CheckAllPermissionsResult }> {
     return this.throwUnimplemented(this.checkAllPermissions.name);
-  }
-
-  public requestPermission(_options: { scope: CalendarPermissionScope }): Promise<{ result: PermissionState }> {
-    return this.throwUnimplemented(this.requestPermission.name);
-  }
-
-  public requestAllPermissions(): Promise<{
-    result: RequestAllPermissionsResult;
-  }> {
-    return this.throwUnimplemented(this.requestAllPermissions.name);
   }
 
   public requestWriteOnlyCalendarAccess(): Promise<{
@@ -104,10 +90,6 @@ export class CapacitorCalendarWeb extends WebPlugin implements CapacitorCalendar
     return this.throwUnimplemented(this.listCalendars.name);
   }
 
-  public fetchAllRemindersSources(): Promise<{ result: CalendarSource[] }> {
-    return this.throwUnimplemented(this.fetchAllRemindersSources.name);
-  }
-
   public getDefaultCalendar(): Promise<{ result: Calendar | null }> {
     return this.throwUnimplemented(this.getDefaultCalendar.name);
   }
@@ -140,10 +122,6 @@ export class CapacitorCalendarWeb extends WebPlugin implements CapacitorCalendar
     return this.throwUnimplemented(this.createReminder.name);
   }
 
-  public deleteRemindersById(_options: DeleteRemindersByIdOptions): Promise<{ result: DeleteRemindersByIdResult }> {
-    return this.throwUnimplemented(this.deleteRemindersById.name);
-  }
-
   public deleteReminder(_options: DeleteReminderOptions): Promise<void> {
     return this.throwUnimplemented(this.deleteReminder.name);
   }
@@ -158,12 +136,6 @@ export class CapacitorCalendarWeb extends WebPlugin implements CapacitorCalendar
 
   public getRemindersFromLists(_options: GetRemindersFromListsOptions): Promise<{ result: Reminder[] }> {
     return this.throwUnimplemented(this.getRemindersFromLists.name);
-  }
-
-  public deleteEventsById(_options: DeleteEventsByIdOptions): Promise<{
-    result: DeleteEventsByIdResult;
-  }> {
-    return this.throwUnimplemented(this.deleteEventsById.name);
   }
 
   public deleteEvent(_options: DeleteEventOptions): Promise<void> {

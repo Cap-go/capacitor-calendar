@@ -81,46 +81,6 @@ class CapacitorCalendarPlugin : Plugin() {
     }
 
     @PluginMethod
-    fun requestPermission(call: PluginCall) {
-        try {
-            val input = RequestPermissionInput.FromCall(call, ::requestPermissionCallback.name)
-            implementation.requestPermission(input, ::requestPermissionForAlias)
-        } catch (error: Exception) {
-            call.reject(error.message)
-        }
-    }
-
-    @PermissionCallback
-    private fun requestPermissionCallback(call: PluginCall) {
-        try {
-            val result = RequestPermissionResult.FromCall(call, ::getPermissionState)
-            call.resolve(result.toJSON())
-        } catch (error: Exception) {
-            call.reject(error.message)
-        }
-    }
-
-    @PluginMethod
-    fun requestAllPermissions(call: PluginCall) {
-        try {
-            val input = RequestAllPermissionsInput(call, ::requestAllPermissionsCallback.name)
-            implementation.requestAllPermissions(input, ::requestPermissionForAlias)
-        } catch (error: Exception) {
-            call.reject(error.message)
-        }
-    }
-
-    @PermissionCallback
-    fun requestAllPermissionsCallback(call: PluginCall) {
-        try {
-            val result = RequestAllPermissionsResult(::getPermissionState)
-            call.resolve(result.toJSON())
-        } catch (error: Exception) {
-            call.reject(error.message)
-        }
-    }
-
-    @PluginMethod
     fun requestWriteOnlyCalendarAccess(call: PluginCall) {
         try {
             val input =
@@ -285,11 +245,6 @@ class CapacitorCalendarPlugin : Plugin() {
     }
 
     @PluginMethod
-    fun fetchAllRemindersSources(call: PluginCall) {
-        call.unimplemented(PluginError.Unimplemented(::fetchAllRemindersSources.name).message)
-    }
-
-    @PluginMethod
     fun openReminders(call: PluginCall) {
         call.unimplemented(PluginError.Unimplemented(::openReminders.name).message)
     }
@@ -353,11 +308,6 @@ class CapacitorCalendarPlugin : Plugin() {
     }
 
     @PluginMethod
-    fun deleteRemindersById(call: PluginCall) {
-        call.unimplemented(PluginError.Unimplemented(::deleteRemindersById.name).message)
-    }
-
-    @PluginMethod
     fun deleteReminder(call: PluginCall) {
         call.unimplemented(PluginError.Unimplemented(::deleteReminder.name).message)
     }
@@ -375,17 +325,6 @@ class CapacitorCalendarPlugin : Plugin() {
     @PluginMethod
     fun getRemindersFromLists(call: PluginCall) {
         call.unimplemented(PluginError.Unimplemented(::getRemindersFromLists.name).message)
-    }
-
-    @PluginMethod
-    fun deleteEventsById(call: PluginCall) {
-        try {
-            val input = DeleteEventsByIdInput(call)
-            val result = implementation.deleteEventsById(input)
-            call.resolve(result.toJSON())
-        } catch (error: Exception) {
-            call.reject(error.message)
-        }
     }
 
     @PluginMethod

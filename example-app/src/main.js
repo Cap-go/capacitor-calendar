@@ -1,5 +1,5 @@
 import './style.css';
-import { CapacitorCalendar, CalendarPermissionScope } from '@capgo/capacitor-calendar';
+import { CapacitorCalendar } from '@capgo/capacitor-calendar';
 // @capgo/capacitor-updater has no Capacitor 9 release yet. No-op stand-in for the example app until it does.
 const CapacitorUpdater = {
   notifyAppReady: async () => undefined,
@@ -45,11 +45,7 @@ checkPermissionsButton.addEventListener('click', () => {
 });
 
 requestCalendarButton.addEventListener('click', () => {
-  runAction(() =>
-    CapacitorCalendar.requestPermission({
-      scope: CalendarPermissionScope.WRITE_CALENDAR,
-    }),
-  );
+  runAction(() => CapacitorCalendar.requestWriteOnlyCalendarAccess());
 });
 
 createEventButton.addEventListener('click', () => {

@@ -11,7 +11,6 @@ import { CalendarType } from './schemas/enums/calendar-type';
 import { EventAvailability } from './schemas/enums/event-availability';
 import { EventSpan } from './schemas/enums/event-span';
 import { EventStatus } from './schemas/enums/event-status';
-import { ReminderRecurrenceFrequency } from './schemas/enums/reminder-recurrence-frequency';
 import type { Calendar } from './schemas/interfaces/calendar';
 import type { CalendarEvent } from './schemas/interfaces/calendar-event';
 import type { CalendarSource } from './schemas/interfaces/calendar-source';
@@ -22,10 +21,8 @@ import type { CreateReminderOptions } from './schemas/interfaces/create-reminder
 import type { DeleteCalendarOptions } from './schemas/interfaces/delete-calendar-options';
 import type { DeleteEventOptions } from './schemas/interfaces/delete-event-options';
 import type { DeleteEventWithPromptOptions } from './schemas/interfaces/delete-event-with-prompt-options';
-import type { DeleteEventsByIdOptions } from './schemas/interfaces/delete-events-by-id-options';
 import type { DeleteReminderOptions } from './schemas/interfaces/delete-reminder-options';
 import type { DeleteReminderWithPromptOptions } from './schemas/interfaces/delete-reminder-with-prompt-options';
-import type { DeleteRemindersByIdOptions } from './schemas/interfaces/delete-reminders-by-id-options';
 import type { EventGuest } from './schemas/interfaces/event-guest';
 import type { GetReminderByIdOptions } from './schemas/interfaces/get-reminder-by-id-options';
 import type { GetRemindersFromListsOptions } from './schemas/interfaces/get-reminders-from-lists-options';
@@ -37,14 +34,11 @@ import type { ModifyReminderOptions } from './schemas/interfaces/modify-reminder
 import type { OpenCalendarOptions } from './schemas/interfaces/open-calendar-options';
 import type { RecurrenceRule } from './schemas/interfaces/recurrence-rule';
 import type { Reminder } from './schemas/interfaces/reminder';
-import type { ReminderRecurrenceRule } from './schemas/interfaces/reminder-recurrence-rule';
 import type { RemindersList } from './schemas/interfaces/reminders-list';
 import type { SelectCalendarsWithPromptOptions } from './schemas/interfaces/select-calendars-with-prompt-options';
 import type { EventEditAction } from './schemas/types/event-edit-action';
 import type { RecurrenceFrequency } from './schemas/types/recurrence-frequency';
-import type { CheckAllPermissionsResult, RequestAllPermissionsResult } from './sub-definitions/calendar-access';
-import type { DeleteEventsByIdResult } from './sub-definitions/event-operations';
-import type { DeleteRemindersByIdResult } from './sub-definitions/reminders-operations';
+import type { CheckAllPermissionsResult } from './sub-definitions/calendar-access';
 
 const CapacitorCalendar = registerPlugin<CapacitorCalendarPlugin>('CapacitorCalendar', {
   web: () => import('./web').then((m) => new m.CapacitorCalendarWeb()),
@@ -53,7 +47,6 @@ const CapacitorCalendar = registerPlugin<CapacitorCalendarPlugin>('CapacitorCale
 export * from './definitions';
 export type {
   CheckAllPermissionsResult,
-  RequestAllPermissionsResult,
   CreateEventWithPromptOptions,
   ModifyEventWithPromptOptions,
   EventEditAction,
@@ -67,18 +60,13 @@ export type {
   OpenCalendarOptions,
   CreateCalendarOptions,
   DeleteCalendarOptions,
-  ReminderRecurrenceRule,
   RecurrenceRule,
   CreateReminderOptions,
-  DeleteRemindersByIdOptions,
-  DeleteRemindersByIdResult,
   DeleteReminderOptions,
   ModifyReminderOptions,
   GetReminderByIdOptions,
   Reminder,
   GetRemindersFromListsOptions,
-  DeleteEventsByIdOptions,
-  DeleteEventsByIdResult,
   DeleteEventOptions,
   DeleteEventWithPromptOptions,
   ListEventsInRangeOptions,
@@ -94,7 +82,6 @@ export {
   CalendarChooserDisplayStyle,
   CalendarType,
   CalendarSourceType,
-  ReminderRecurrenceFrequency,
   EventStatus,
   AttendeeRole,
   AttendeeType,

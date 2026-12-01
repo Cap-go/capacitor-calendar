@@ -14,7 +14,8 @@
     "ios/Tests",
     "Package.swift",
     "CapgoCapacitorCalendar.podspec",
-    "THIRD_PARTY_NOTICES.md"
+    "THIRD_PARTY_NOTICES.md",
+    "android/proguard-rules.pro"
   ],
   "author": "Cap-go <contact@capgo.app>",
   "license": "MPL-2.0",
@@ -59,11 +60,11 @@
     "changelog:ai": "node scripts/generate-ai-changelog.mjs"
   },
   "devDependencies": {
-    "@capacitor/android": "^8.3.4",
-    "@capacitor/cli": "^8.3.4",
-    "@capacitor/core": "^8.3.4",
+    "@capacitor/android": "^9.0.0",
+    "@capacitor/cli": "^9.0.0",
+    "@capacitor/core": "^9.0.0",
     "@capacitor/docgen": "^0.3.1",
-    "@capacitor/ios": "^8.3.4",
+    "@capacitor/ios": "^9.0.0",
     "@eslint/js": "^10.0.1",
     "@ionic/prettier-config": "^4.0.0",
     "@ionic/swiftlint-config": "^2.0.0",
@@ -82,7 +83,7 @@
     "typescript-eslint": "^8.59.4"
   },
   "peerDependencies": {
-    "@capacitor/core": ">=8.0.0"
+    "@capacitor/core": "^9.0.0"
   },
   "prettier": "@ionic/prettier-config",
   "swiftlint": "@ionic/swiftlint-config",

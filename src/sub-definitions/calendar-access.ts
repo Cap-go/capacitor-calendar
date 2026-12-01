@@ -27,29 +27,6 @@ export interface CalendarAccess {
   checkAllPermissions(): Promise<{ result: CheckAllPermissionsResult }>;
 
   /**
-   * Requests permission for a given scope.
-   *
-   * @example
-   * this.requestPermission({ scope: CalendarPermissionScope.READ_CALENDAR });
-   *
-   * @deprecated Use {@link requestWriteOnlyCalendarAccess}, {@link requestReadOnlyCalendarAccess},
-   * {@link requestFullCalendarAccess} or {@link requestFullRemindersAccess} instead.
-   *
-   * @platform Android, iOS
-   * @since 0.1.0
-   */
-  requestPermission(options: { scope: CalendarPermissionScope }): Promise<{ result: PermissionState }>;
-
-  /**
-   * Requests permission for all calendar and reminder permissions.
-   *
-   * @deprecated Use {@link requestFullCalendarAccess} or {@link requestFullRemindersAccess} instead.
-   * @platform Android, iOS
-   * @since 0.1.0
-   */
-  requestAllPermissions(): Promise<{ result: RequestAllPermissionsResult }>;
-
-  /**
    * Requests write access to the calendar.
    *
    * @permissions
@@ -98,9 +75,3 @@ export interface CalendarAccess {
  * @since 7.1.0
  */
 export type CheckAllPermissionsResult = Record<CalendarPermissionScope, PermissionState>;
-
-/**
- * @platform Android, iOS
- * @since 7.1.0
- */
-export type RequestAllPermissionsResult = CheckAllPermissionsResult;

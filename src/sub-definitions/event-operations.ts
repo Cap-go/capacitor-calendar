@@ -3,7 +3,6 @@ import type { CreateEventOptions } from '../schemas/interfaces/create-event-opti
 import type { CreateEventWithPromptOptions } from '../schemas/interfaces/create-event-with-prompt-options';
 import type { DeleteEventOptions } from '../schemas/interfaces/delete-event-options';
 import type { DeleteEventWithPromptOptions } from '../schemas/interfaces/delete-event-with-prompt-options';
-import type { DeleteEventsByIdOptions } from '../schemas/interfaces/delete-events-by-id-options';
 import type { ListEventsInRangeOptions } from '../schemas/interfaces/list-events-in-range-options';
 import type { ModifyEventOptions } from '../schemas/interfaces/modify-event-options';
 import type { ModifyEventWithPromptOptions } from '../schemas/interfaces/modify-event-with-prompt-options';
@@ -56,14 +55,6 @@ export interface EventOperations {
    */
   modifyEvent(options: ModifyEventOptions): Promise<void>;
   /**
-   * Deletes multiple events.
-   *
-   * @deprecated Use `deleteEvent(...)`.
-   * @platform Android, iOS
-   * @since 0.11.0
-   */
-  deleteEventsById(options: DeleteEventsByIdOptions): Promise<{ result: DeleteEventsByIdResult }>;
-  /**
    * Deletes an event.
    *
    * @platform Android, iOS
@@ -84,18 +75,4 @@ export interface EventOperations {
    * @since 0.10.0
    */
   listEventsInRange(options: ListEventsInRangeOptions): Promise<{ result: CalendarEvent[] }>;
-}
-
-/**
- * @since 7.1.0
- */
-export interface DeleteEventsByIdResult {
-  /**
-   * @since 7.1.0
-   */
-  deleted: string[];
-  /**
-   * @since 7.1.0
-   */
-  failed: string[];
 }

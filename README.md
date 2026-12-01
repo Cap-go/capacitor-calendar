@@ -40,11 +40,11 @@ We build, improve and fix our plugins with heavy use of AI, so issues usually ge
 [![npm version](https://img.shields.io/npm/v/@capgo/capacitor-calendar.svg)](https://www.npmjs.com/package/@capgo/capacitor-calendar)
 [![npm downloads](https://img.shields.io/npm/dm/@capgo/capacitor-calendar.svg)](https://www.npmjs.com/package/@capgo/capacitor-calendar)
 [![license](https://img.shields.io/npm/l/@capgo/capacitor-calendar.svg)](LICENSE)
-[![Capacitor 8](https://img.shields.io/badge/Capacitor-8.x-119EFF.svg)](https://capacitorjs.com/)
+[![Capacitor 9](https://img.shields.io/badge/Capacitor-9.x-119EFF.svg)](https://capacitorjs.com/)
 
 Native calendar and reminders access for Capacitor apps. Use it to request calendar permissions, create and edit events, open the system calendar UI, list calendars and events, and manage Reminders on iOS.
 
-This package is a Capgo-maintained version of the calendar plugin originally built by [Ehsan Barooni](https://github.com/ebarooni/capacitor-calendar), ported to the Capgo Capacitor plugin template and Capacitor 8.
+This package is a Capgo-maintained version of the calendar plugin originally built by [Ehsan Barooni](https://github.com/ebarooni/capacitor-calendar), ported to the Capgo Capacitor plugin template and Capacitor 9.
 
 ## Table of Contents
 
@@ -227,13 +227,35 @@ The web implementation exists only as a Capacitor stub and rejects native-only c
 
 | Plugin version | Capacitor compatibility | Maintained |
 | -------------- | ----------------------- | ---------- |
-| v8.x.x         | v8.x.x                  | Yes        |
+| v9.x.x | v9.x.x | Yes |
+| v8.x.x | v8.x.x | On demand |
+
+## Migrating from v8 to v9
+
+v9 of `@capgo/capacitor-calendar` targets Capacitor 9. Update Capacitor and this plugin together, then sync the native projects:
+
+```bash
+npm install @capacitor/core@^9.0.0 @capacitor/cli@^9.0.0 @capacitor/ios@^9.0.0 @capacitor/android@^9.0.0 @capgo/capacitor-calendar@^9.0.0
+npx cap sync
+```
+
+Capacitor 9 needs Node.js 24+, iOS 16+ (Xcode 27) and Android minSdk 26 / compileSdk 37. Follow the official [Capacitor 9 update guide](https://capacitorjs.com/docs/updating/9-0) for the app side changes.
+
+APIs that were deprecated in v8 are removed in v9:
+
+- `requestPermission()`: use `requestWriteOnlyCalendarAccess()`, `requestReadOnlyCalendarAccess()`, `requestFullCalendarAccess()` or `requestFullRemindersAccess()`.
+- `requestAllPermissions()`: use `requestFullCalendarAccess()` or `requestFullRemindersAccess()`.
+- `deleteEventsById()`: use `deleteEvent()`.
+- `deleteRemindersById()`: use `deleteReminder()`.
+- `fetchAllRemindersSources()`: use `fetchAllCalendarSources()`.
+- `ReminderRecurrenceFrequency` and `ReminderRecurrenceRule`: use `RecurrenceFrequency` and `RecurrenceRule`.
+- Types used only by the removed methods: `DeleteEventsByIdOptions`, `DeleteEventsByIdResult`, `DeleteRemindersByIdOptions`, `DeleteRemindersByIdResult` and `RequestAllPermissionsResult`.
 
 ## Documentation
 
 The generated API reference is below. The source type definitions are in [src/definitions.ts](src/definitions.ts), and the package homepage is [capgo.app/docs/plugins/calendar](https://capgo.app/docs/plugins/calendar/).
 
-For compatibility with older code, `requestPermission(...)` and `requestAllPermissions()` are still available. New apps should prefer `requestWriteOnlyCalendarAccess()`, `requestReadOnlyCalendarAccess()`, `requestFullCalendarAccess()`, and `requestFullRemindersAccess()`.
+Request access with `requestWriteOnlyCalendarAccess()`, `requestReadOnlyCalendarAccess()`, `requestFullCalendarAccess()` or `requestFullRemindersAccess()`. The older `requestPermission(...)` and `requestAllPermissions()` were removed in v9.
 
 ## Changelog
 
@@ -249,8 +271,6 @@ This package is released under MPL-2.0. The original `@ebarooni/capacitor-calend
 
 * [`checkPermission(...)`](#checkpermission)
 * [`checkAllPermissions()`](#checkallpermissions)
-* [`requestPermission(...)`](#requestpermission)
-* [`requestAllPermissions()`](#requestallpermissions)
 * [`requestWriteOnlyCalendarAccess()`](#requestwriteonlycalendaraccess)
 * [`requestReadOnlyCalendarAccess()`](#requestreadonlycalendaraccess)
 * [`requestFullCalendarAccess()`](#requestfullcalendaraccess)
@@ -259,7 +279,6 @@ This package is released under MPL-2.0. The original `@ebarooni/capacitor-calend
 * [`modifyEventWithPrompt(...)`](#modifyeventwithprompt)
 * [`createEvent(...)`](#createevent)
 * [`modifyEvent(...)`](#modifyevent)
-* [`deleteEventsById(...)`](#deleteeventsbyid)
 * [`deleteEvent(...)`](#deleteevent)
 * [`deleteEventWithPrompt(...)`](#deleteeventwithprompt)
 * [`listEventsInRange(...)`](#listeventsinrange)
@@ -272,12 +291,10 @@ This package is released under MPL-2.0. The original `@ebarooni/capacitor-calend
 * [`createCalendar(...)`](#createcalendar)
 * [`deleteCalendar(...)`](#deletecalendar)
 * [`modifyCalendar(...)`](#modifycalendar)
-* [`fetchAllRemindersSources()`](#fetchallreminderssources)
 * [`openReminders()`](#openreminders)
 * [`getDefaultRemindersList()`](#getdefaultreminderslist)
 * [`getRemindersLists()`](#getreminderslists)
 * [`createReminder(...)`](#createreminder)
-* [`deleteRemindersById(...)`](#deleteremindersbyid)
 * [`deleteReminder(...)`](#deletereminder)
 * [`modifyReminder(...)`](#modifyreminder)
 * [`getReminderById(...)`](#getreminderbyid)
@@ -318,40 +335,6 @@ checkAllPermissions() => Promise<{ result: CheckAllPermissionsResult; }>
 ```
 
 Retrieves the current state of all permissions.
-
-**Returns:** <code>Promise&lt;{ result: <a href="#checkallpermissionsresult">CheckAllPermissionsResult</a>; }&gt;</code>
-
-**Since:** 0.1.0
-
---------------------
-
-
-### requestPermission(...)
-
-```typescript
-requestPermission(options: { scope: CalendarPermissionScope; }) => Promise<{ result: PermissionState; }>
-```
-
-Requests permission for a given scope.
-
-| Param         | Type                                                                                    |
-| ------------- | --------------------------------------------------------------------------------------- |
-| **`options`** | <code>{ scope: <a href="#calendarpermissionscope">CalendarPermissionScope</a>; }</code> |
-
-**Returns:** <code>Promise&lt;{ result: <a href="#permissionstate">PermissionState</a>; }&gt;</code>
-
-**Since:** 0.1.0
-
---------------------
-
-
-### requestAllPermissions()
-
-```typescript
-requestAllPermissions() => Promise<{ result: RequestAllPermissionsResult; }>
-```
-
-Requests permission for all calendar and reminder permissions.
 
 **Returns:** <code>Promise&lt;{ result: <a href="#checkallpermissionsresult">CheckAllPermissionsResult</a>; }&gt;</code>
 
@@ -492,25 +475,6 @@ Modifies an event.
 | **`options`** | <code><a href="#modifyeventoptions">ModifyEventOptions</a></code> |
 
 **Since:** 6.6.0
-
---------------------
-
-
-### deleteEventsById(...)
-
-```typescript
-deleteEventsById(options: DeleteEventsByIdOptions) => Promise<{ result: DeleteEventsByIdResult; }>
-```
-
-Deletes multiple events.
-
-| Param         | Type                                                                        |
-| ------------- | --------------------------------------------------------------------------- |
-| **`options`** | <code><a href="#deleteeventsbyidoptions">DeleteEventsByIdOptions</a></code> |
-
-**Returns:** <code>Promise&lt;{ result: <a href="#deleteeventsbyidresult">DeleteEventsByIdResult</a>; }&gt;</code>
-
-**Since:** 0.11.0
 
 --------------------
 
@@ -717,21 +681,6 @@ Modifies a calendar.
 --------------------
 
 
-### fetchAllRemindersSources()
-
-```typescript
-fetchAllRemindersSources() => Promise<{ result: CalendarSource[]; }>
-```
-
-Retrieves a list of reminder sources.
-
-**Returns:** <code>Promise&lt;{ result: CalendarSource[]; }&gt;</code>
-
-**Since:** 6.6.0
-
---------------------
-
-
 ### openReminders()
 
 ```typescript
@@ -790,25 +739,6 @@ Creates a reminder.
 **Returns:** <code>Promise&lt;{ id: string; }&gt;</code>
 
 **Since:** 0.5.0
-
---------------------
-
-
-### deleteRemindersById(...)
-
-```typescript
-deleteRemindersById(options: DeleteRemindersByIdOptions) => Promise<{ result: DeleteRemindersByIdResult; }>
-```
-
-Deletes multiple reminders.
-
-| Param         | Type                                                                              |
-| ------------- | --------------------------------------------------------------------------------- |
-| **`options`** | <code><a href="#deleteremindersbyidoptions">DeleteRemindersByIdOptions</a></code> |
-
-**Returns:** <code>Promise&lt;{ result: <a href="#deleteremindersbyidresult">DeleteRemindersByIdResult</a>; }&gt;</code>
-
-**Since:** 5.3.0
 
 --------------------
 
@@ -1000,22 +930,6 @@ Opens a dialog to delete a reminder.
 | **`url`**          | <code>string</code>                                                 |                                                                                                                                                        |                                   | 0.1.0 |
 
 
-#### DeleteEventsByIdResult
-
-| Prop          | Type                  | Since |
-| ------------- | --------------------- | ----- |
-| **`deleted`** | <code>string[]</code> | 7.1.0 |
-| **`failed`**  | <code>string[]</code> | 7.1.0 |
-
-
-#### DeleteEventsByIdOptions
-
-| Prop       | Type                                            | Description           | Default                           | Since |
-| ---------- | ----------------------------------------------- | --------------------- | --------------------------------- | ----- |
-| **`ids`**  | <code>string[]</code>                           |                       |                                   | 7.1.0 |
-| **`span`** | <code><a href="#eventspan">EventSpan</a></code> | The span of deletion. | <code>EventSpan.THIS_EVENT</code> |       |
-
-
 #### DeleteEventOptions
 
 | Prop       | Type                                            | Description           | Default                           | Since |
@@ -1169,21 +1083,6 @@ Opens a dialog to delete a reminder.
 | **`end`**       | <code>number</code>                                                 | Timestamp of when the recurrence ends.                                             | 7.1.0 |
 
 
-#### DeleteRemindersByIdResult
-
-| Prop          | Type                  | Since |
-| ------------- | --------------------- | ----- |
-| **`deleted`** | <code>string[]</code> | 7.1.0 |
-| **`failed`**  | <code>string[]</code> | 7.1.0 |
-
-
-#### DeleteRemindersByIdOptions
-
-| Prop      | Type                  | Since |
-| --------- | --------------------- | ----- |
-| **`ids`** | <code>string[]</code> | 7.1.0 |
-
-
 #### DeleteReminderOptions
 
 | Prop     | Type                | Since |
@@ -1272,11 +1171,6 @@ Opens a dialog to delete a reminder.
 Construct a type with a set of properties K of type T
 
 <code>{ [P in K]: T; }</code>
-
-
-#### RequestAllPermissionsResult
-
-<code><a href="#checkallpermissionsresult">CheckAllPermissionsResult</a></code>
 
 
 #### RecurrenceFrequency

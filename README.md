@@ -300,6 +300,7 @@ This package is released under MPL-2.0. The original `@ebarooni/capacitor-calend
 * [`getReminderById(...)`](#getreminderbyid)
 * [`getRemindersFromLists(...)`](#getremindersfromlists)
 * [`deleteReminderWithPrompt(...)`](#deletereminderwithprompt)
+* [`getPluginVersion()`](#getpluginversion)
 * [Interfaces](#interfaces)
 * [Type Aliases](#type-aliases)
 * [Enums](#enums)
@@ -830,6 +831,21 @@ Opens a dialog to delete a reminder.
 **Returns:** <code>Promise&lt;{ deleted: boolean; }&gt;</code>
 
 **Since:** 7.2.0
+
+--------------------
+
+
+### getPluginVersion()
+
+```typescript
+getPluginVersion() => Promise<{ version: string; }>
+```
+
+Get the native Capacitor plugin version.
+
+**Returns:** <code>Promise&lt;{ version: string; }&gt;</code>
+
+**Since:** 9.0.0
 
 --------------------
 

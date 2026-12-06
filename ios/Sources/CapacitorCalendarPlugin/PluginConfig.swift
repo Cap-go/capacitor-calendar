@@ -34,6 +34,7 @@ struct PluginConfig {
         CAPPluginMethod(name: "deleteEvent", returnType: CAPPluginReturnPromise),
         CAPPluginMethod(name: "deleteEventWithPrompt", returnType: CAPPluginReturnPromise),
         CAPPluginMethod(name: "modifyCalendar", returnType: CAPPluginReturnPromise),
-        CAPPluginMethod(name: "deleteReminderWithPrompt", returnType: CAPPluginReturnPromise)
+        CAPPluginMethod(name: "deleteReminderWithPrompt", returnType: CAPPluginReturnPromise),
+        CAPPluginMethod(name: "getPluginVersion", returnType: CAPPluginReturnPromise)
     ]
 }

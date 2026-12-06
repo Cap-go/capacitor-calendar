@@ -280,4 +280,12 @@ export interface CapacitorCalendarPlugin {
    * @since 7.2.0
    */
   deleteReminderWithPrompt(options: DeleteReminderWithPromptOptions): Promise<{ deleted: boolean }>;
+
+  /**
+   * Get the native Capacitor plugin version.
+   *
+   * @returns Promise that resolves with the plugin version
+   * @since 9.0.0
+   */
+  getPluginVersion(): Promise<{ version: string }>;
 }

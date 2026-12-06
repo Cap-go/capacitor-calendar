@@ -5,7 +5,7 @@ public class CapacitorCalendarPlugin: CAPPlugin, CAPBridgedPlugin {
     public let identifier = PluginConfig.identifier
     public let jsName = PluginConfig.jsName
     public let pluginMethods = PluginConfig.methods
-    private let pluginVersion: String = "9.0.0"
+    private let pluginVersion: String = "9.1.0"
     private lazy var implementation = CapacitorCalendar(plugin: self)
 
     @objc public func checkPermission(_ call: CAPPluginCall) {

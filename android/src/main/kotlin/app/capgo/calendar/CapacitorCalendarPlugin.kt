@@ -57,7 +57,7 @@ import app.capgo.calendar.models.results.RequestPermissionResult
     ],
 )
 class CapacitorCalendarPlugin : Plugin() {
-    private val pluginVersion = "9.0.0"
+    private val pluginVersion = "9.1.0"
     private val implementation: CapacitorCalendar by lazy { CapacitorCalendar(this) }
     private var eventIdOptional = false
 

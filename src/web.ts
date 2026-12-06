@@ -158,6 +158,10 @@ export class CapacitorCalendarWeb extends WebPlugin implements CapacitorCalendar
     return this.throwUnimplemented(this.deleteReminderWithPrompt.name);
   }
 
+  async getPluginVersion(): Promise<{ version: string }> {
+    return { version: 'web' };
+  }
+
   private throwUnimplemented<T>(methodName: string): Promise<T> {
     return Promise.reject(this.unimplemented(`${methodName} is not implemented on the web.`));
   }

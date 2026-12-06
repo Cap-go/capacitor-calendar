@@ -2,6 +2,7 @@ package app.capgo.calendar
 
 import android.Manifest
 import androidx.activity.result.ActivityResult
+import com.getcapacitor.JSObject
 import com.getcapacitor.Plugin
 import com.getcapacitor.PluginCall
 import com.getcapacitor.PluginMethod
@@ -56,6 +57,7 @@ import app.capgo.calendar.models.results.RequestPermissionResult
     ],
 )
 class CapacitorCalendarPlugin : Plugin() {
+    private val pluginVersion = "9.0.0"
     private val implementation: CapacitorCalendar by lazy { CapacitorCalendar(this) }
     private var eventIdOptional = false
 
@@ -378,5 +380,12 @@ class CapacitorCalendarPlugin : Plugin() {
     @PluginMethod
     fun deleteReminderWithPrompt(call: PluginCall) {
         call.unimplemented(PluginError.Unimplemented(::deleteReminderWithPrompt.name).message)
+    }
+
+    @PluginMethod
+    fun getPluginVersion(call: PluginCall) {
+        val ret = JSObject()
+        ret.put("version", pluginVersion)
+        call.resolve(ret)
     }
 }
